@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 羊毛雷达 · 免费额度与优惠聚合</title>
+<meta name="description" content="自动聚合 AI 平台官方免费额度、优惠公告与 Agent 工具更新，数据由 GitHub Actions 每日抓取。" />
+<style>
+  :root{
+    --bg:#F2F3F5;--card:#FFFFFF;--peach:#FFE8D9;--blue:#E3F0FF;--mint:#E7F7EC;
+    --ink:#1A1A1A;--ink2:#767676;--line:#EDEFF2;--accent:#0B62F4;--radius:18px;--gap:12px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    padding:16px 16px 40px;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;padding:2px 2px 0}
+  .brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .brand p{margin:4px 0 0;font-size:12px;color:var(--ink2)}
+  .top-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;color:var(--ink2);white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:#22C55E;flex:0 0 7px}
+  .dot.warn{background:#F59E0B}
+  .dot.bad{background:#EF4444}
+
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+  .cell{background:var(--card);border-radius:var(--radius);padding:18px;min-width:0}
+  .cell.tint-peach{background:var(--peach)}
+  .cell.tint-blue{background:var(--blue)}
+  .cell.tint-mint{background:var(--mint)}
+  .cell.span2{grid-column:span 2}
+  .cell.span4{grid-column:span 4}
+  .cell.row2{grid-row:span 2}
+
+  .label{font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 10px}
+  .big{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .big small{font-size:13px;font-weight:600;color:var(--ink2);margin-left:4px}
+
+  .focus-list{display:flex;flex-direction:column;gap:10px}
+  .focus-item{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.72);border-radius:14px;padding:12px 14px}
+  .focus-item:hover{background:#fff}
+  .fi-top{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--ink2);margin-bottom:4px;flex-wrap:wrap}
+  .focus-item strong{font-size:14px;font-weight:700;line-height:1.45;display:block}
+  .focus-item .desc{font-size:12px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+
+  .src-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 18px}
+  .src-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+  .src-row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+  .src-row .tag{font-size:11px;white-space:nowrap}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}
+  .filter-label{align-self:center;font-size:12px;font-weight:700;color:var(--ink2);min-width:28px}
+  .search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:42px}
+  .search input{flex:1;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink);min-width:0}
+  .search svg{flex:0 0 16px;opacity:.45}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+  .chip:hover{border-color:#D8DDE5}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  a.chip{text-decoration:none;display:inline-flex;align-items:center}
+  a.chip:hover{color:var(--accent);border-color:#C7D9F7}
+  .filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+
+  .list{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .card{background:var(--card);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+  .card .head{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--ink2);flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;background:var(--bg);color:var(--ink2);white-space:nowrap}
+  .badge.deal{background:#FFF3E0;color:#B45309}
+  .badge.new{background:#E8F5EC;color:#15803D}
+  .badge.change{background:#E3F0FF;color:#1D4ED8}
+  .card h3{margin:0;font-size:15px;font-weight:700;line-height:1.45;word-break:break-word}
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .card p{margin:0;font-size:12.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--ink2)}
+  .card .go{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+
+  .empty{grid-column:1/-1;background:var(--card);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--ink2);font-size:13px}
+  .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+
+  footer{margin-top:22px;font-size:11.5px;color:var(--ink2);text-align:center;line-height:1.7}
+
+  @media (max-width:960px){
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .cell.span2,.cell.span4{grid-column:span 2}
+    .list{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    body{padding:12px 12px 32px}
+    .bento{grid-template-columns:repeat(2,1fr);gap:10px}
+    .cell{padding:14px;border-radius:16px}
+    .cell.span2,.cell.span4{grid-column:span 2}
+    .cell.row2{grid-row:span 1}
+    .big{font-size:28px}
+    .brand h1{font-size:22px}
+    .list{grid-template-columns:1fr}
+    .filter-label{width:100%;margin-bottom:2px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <h1>AI 羊毛雷达</h1>
+      <p>官方免费额度 · 优惠公告 · Agent 工具更新，每天自动抓取</p>
+    </div>
+    <div class="top-meta">
+      <span class="pill"><span class="dot" id="healthDot"></span><span id="healthText">数据加载中</span></span>
+      <span class="pill" id="updatedPill">更新时间 —</span>
+    </div>
+  </header>
+
+  <section class="bento">
+    <div class="cell span2 row2 tint-blue">
+      <p class="label">今日重点 · 羊毛优先，其余为最新动态</p>
+      <div class="focus-list" id="focusList"></div>
+    </div>
+    <div class="cell">
+      <p class="label">收录条目</p>
+      <div class="big"><span id="statTotal">—</span><small>条</small></div>
+    </div>
+    <div class="cell tint-peach">
+      <p class="label">羊毛命中</p>
+      <div class="big"><span id="statDeals">—</span><small>条</small></div>
+    </div>
+    <div class="cell">
+      <p class="label">监测源</p>
+      <div class="big"><span id="statSrc">—</span><small>个</small></div>
+    </div>
+    <div class="cell tint-mint">
+      <p class="label">最近更新</p>
+      <div class="big" style="font-size:20px" id="statLatest">—</div>
+    </div>
+    <div class="cell span4">
+      <p class="label">数据源状态</p>
+      <div class="src-list" id="srcList"></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span class="filter-label">标签</span>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索关键词，例如 free、额度、agent…" />
+    </div>
+    <div class="chips" id="tagChips"></div>
+  </div>
+
+  <div class="filter-row"><span class="filter-label">分类</span><div class="chips" id="groupChips"></div></div>
+
+  <section class="list" id="list"></section>
+
+  <section style="margin-top:22px">
+    <div class="cell" style="padding:18px">
+      <p class="label">官方额度入口 · 点进去自己核对当期政策</p>
+      <div class="chips" style="gap:8px">
+        <a class="chip" href="https://bailian.console.aliyun.com" target="_blank" rel="noopener">阿里云百炼</a>
+        <a class="chip" href="https://siliconflow.cn" target="_blank" rel="noopener">硅基流动</a>
+        <a class="chip" href="https://platform.moonshot.cn" target="_blank" rel="noopener">Kimi 开放平台</a>
+        <a class="chip" href="https://cloud.tencent.com/product/hunyuan" target="_blank" rel="noopener">腾讯混元</a>
+        <a class="chip" href="https://open.bigmodel.cn" target="_blank" rel="noopener">智谱开放平台</a>
+        <a class="chip" href="https://platform.deepseek.com" target="_blank" rel="noopener">DeepSeek</a>
+        <a class="chip" href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山方舟</a>
+        <a class="chip" href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener">OpenRouter 免费模型</a>
+        <a class="chip" href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a>
+        <a class="chip" href="https://platform.openai.com" target="_blank" rel="noopener">OpenAI Platform</a>
+        <a class="chip" href="https://console.anthropic.com" target="_blank" rel="noopener">Anthropic Console</a>
+        <a class="chip" href="https://console.groq.com" target="_blank" rel="noopener">Groq</a>
+        <a class="chip" href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener">Workers AI</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    数据来自各平台官方 RSS 与官方页面变更监测，仅供信息参考；优惠额度、地区限制与有效期请以官方页面为准。<br />
+    页面由 GitHub Actions 定时更新 · 抓取时间 <span id="footTime">—</span>
+  </footer>
+</div>
+
+<script src="data/items.js"></script>
+<script>
+(function () {
+  var data = window.__WH_DATA__;
+  var state = { tag: "全部", group: "全部", q: "" };
+  var el = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+    if (d.toDateString() === new Date().toDateString()) {
+      return "今天 " + p(d.getHours()) + ":" + p(d.getMinutes());
+    }
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function isFresh(item) {
+    var t = Date.parse(item.firstSeen || item.publishedAt);
+    return !isNaN(t) && Date.now() - t < 3 * 24 * 3600 * 1000;
+  }
+
+  function isDeal(item) {
+    var tags = item.tags || [];
+    return tags.indexOf("免费额度") > -1 || tags.indexOf("优惠折扣") > -1;
+  }
+
+  function renderStats() {
+    var items = data.items || [];
+    var sources = data.sources || [];
+    var deals = items.filter(isDeal);
+    var okSrc = sources.filter(function (s) { return s.status !== "fail"; });
+
+    el("statTotal").textContent = items.length;
+    el("statDeals").textContent = deals.length;
+    el("statSrc").textContent = okSrc.length + "/" + sources.length;
+    el("statLatest").textContent = items.length ? fmtTime(items[0].publishedAt) : "—";
+    el("updatedPill").textContent = "更新时间 " + (data.generated_at ? fmtTime(data.generated_at) : "—");
+    el("footTime").textContent = data.generated_at ? new Date(data.generated_at).toLocaleString("zh-CN") : "—";
+
+    var failRate = sources.length
+      ? sources.filter(function (s) { return s.status === "fail"; }).length / sources.length
+      : 1;
+    var dot = el("healthDot");
+    var txt = el("healthText");
+    if (failRate === 0) { dot.className = "dot"; txt.textContent = "全部源正常"; }
+    else if (failRate < 0.5) { dot.className = "dot warn"; txt.textContent = "部分源异常"; }
+    else { dot.className = "dot bad"; txt.textContent = "多数源抓取失败"; }
+
+    var focus = deals.slice(0, 3);
+    items.forEach(function (item) {
+      if (focus.length < 4 && focus.indexOf(item) === -1) focus.push(item);
+    });
+
+    el("focusList").innerHTML = focus.length
+      ? focus.map(function (item) {
+          return '<a class="focus-item" href="' + esc(item.link) + '" target="_blank" rel="noopener">' +
+            '<div class="fi-top"><span>' + esc(item.sourceName) + '</span><span>·</span><span>' + fmtTime(item.publishedAt) + '</span>' +
+            (isDeal(item) ? '<span class="badge deal">羊毛</span>' : '<span class="badge">最新</span>') +
+            (isFresh(item) ? '<span class="badge new">新</span>' : '') + '</div>' +
+            '<strong>' + esc(item.title) + '</strong>' +
+            (item.summary ? '<span class="desc">' + esc(item.summary) + '</span>' : '') +
+            '</a>';
+        }).join("")
+      : '<div class="empty" style="background:rgba(255,255,255,.7)"><b>暂无命中条目</b>官方源里暂时没有「免费额度 / 优惠」相关内容，等下一次抓取。</div>';
+
+    el("srcList").innerHTML = sources.map(function (s) {
+      var cls = s.status === "fail" ? "bad" : (s.status === "changed" ? "warn" : "");
+      var label = s.status === "fail" ? "失败" : (s.status === "changed" ? "有更新" : "正常");
+      return '<div class="src-row"><span class="dot ' + cls + '"></span>' +
+        '<span class="name" title="' + esc(s.name) + '">' + esc(s.name) + '</span>' +
+        '<span class="tag">' + label + (s.count ? " · " + s.count + " 条" : "") + '</span></div>';
+    }).join("") || '<div class="src-row">暂无数据源</div>';
+  }
+
+  function allTags() {
+    var set = {};
+    (data.items || []).forEach(function (i) { (i.tags || []).forEach(function (t) { set[t] = (set[t] || 0) + 1; }); });
+    return Object.keys(set).sort(function (a, b) { return set[b] - set[a]; });
+  }
+
+  function allGroups() {
+    var set = {};
+    (data.items || []).forEach(function (i) { if (i.group) set[i.group] = 1; });
+    return Object.keys(set);
+  }
+
+  function renderChips() {
+    el("tagChips").innerHTML = ["全部"].concat(allTags()).map(function (t) {
+      return '<button class="chip' + (t === state.tag ? " on" : "") + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join("");
+    el("groupChips").innerHTML = ["全部"].concat(allGroups()).map(function (g) {
+      return '<button class="chip' + (g === state.group ? " on" : "") + '" data-group="' + esc(g) + '">' + esc(g) + '</button>';
+    }).join("");
+
+    Array.prototype.forEach.call(el("tagChips").querySelectorAll(".chip"), function (b) {
+      b.onclick = function () { state.tag = b.getAttribute("data-tag"); renderChips(); renderList(); };
+    });
+    Array.prototype.forEach.call(el("groupChips").querySelectorAll(".chip"), function (b) {
+      b.onclick = function () { state.group = b.getAttribute("data-group"); renderChips(); renderList(); };
+    });
+  }
+
+  function renderList() {
+    var q = state.q.trim().toLowerCase();
+    var filtered = (data.items || []).filter(function (item) {
+      if (state.tag !== "全部" && (item.tags || []).indexOf(state.tag) === -1) return false;
+      if (state.group !== "全部" && item.group !== state.group) return false;
+      if (q) {
+        var hay = (item.title + " " + (item.summary || "") + " " + item.sourceName + " " + (item.tags || []).join(" ")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      el("list").innerHTML = '<div class="empty"><b>没有匹配的条目</b>换个关键词，或点「全部」清除筛选。</div>';
+      return;
+    }
+
+    el("list").innerHTML = filtered.slice(0, 120).map(function (item) {
+      var badges = "";
+      if (isDeal(item)) badges += '<span class="badge deal">羊毛</span>';
+      if (item.kind === "watch") badges += '<span class="badge change">页面变动</span>';
+      if (isFresh(item)) badges += '<span class="badge new">新</span>';
+      return '<article class="card">' +
+        '<div class="head"><span>' + esc(item.sourceName) + '</span><span>·</span><span>' + fmtTime(item.publishedAt) + '</span>' + badges + '</div>' +
+        '<h3><a href="' + esc(item.link) + '" target="_blank" rel="noopener">' + esc(item.title) + '</a></h3>' +
+        (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
+        '<div class="foot"><span>' + esc((item.tags || []).join(" / ") || item.group) + '</span>' +
+        '<a class="go" href="' + esc(item.link) + '" target="_blank" rel="noopener">查看原文 →</a></div>' +
+        '</article>';
+    }).join("");
+  }
+
+  function renderEmptyState() {
+    el("healthDot").className = "dot bad";
+    el("healthText").textContent = "尚未抓取数据";
+    el("updatedPill").textContent = "更新时间 —";
+    el("focusList").innerHTML = '<div class="empty" style="background:rgba(255,255,255,.7)"><b>还没有数据</b>' +
+      '在本地运行 <code>node scripts/fetch.mjs</code>，或到 GitHub Actions 手动运行一次工作流，数据会自动写回本页。</div>';
+    el("srcList").innerHTML = '<div class="src-row">等待首次抓取</div>';
+    el("list").innerHTML = '<div class="empty"><b>等待首次抓取</b>抓取完成后这里会显示条目。</div>';
+  }
+
+  el("q").addEventListener("input", function (e) { state.q = e.target.value; renderList(); });
+
+  if (!data) { renderEmptyState(); return; }
+  renderStats();
+  renderChips();
+  renderList();
+})();
+</script>
+</body>
+</html>
