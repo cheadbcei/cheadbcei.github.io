@@ -1,0 +1,89 @@
+name: Update AI deals data
+
+on:
+  schedule:
+    # GitHub 用 UTC；01:30 UTC = 北京时间 09:30，避开整点排队
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+  # 首次上传或改配置后 push，也跑一次，把数据补上
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-ai-deals
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    # 机器人的数据提交不再触发自己，避免死循环
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, 'chore: update ai deals data')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch official feeds
+        run: node scripts/fetch.mjs
+
+      - name: Build deal digest
+        run: node scripts/digest.mjs
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+          else
+            git commit -m "chore: update ai deals data"
+            git push
+          fi
+
+      # 有新羊毛才开 Issue（GitHub 会发邮件通知），没新内容就静默
+      - name: Open daily deal issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -s digest.md ]; then
+            echo "今天没有新羊毛，跳过推送"
+            exit 0
+          fi
+          TITLE="羊毛日报 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          BODY=$(cat digest.md)
+          EXISTING=$(gh issue list --search "$TITLE in:title" --state open --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+      # 可选：配了 Telegram 的 Secret 就顺手推一条，没配就跳过
+      - name: Send Telegram (optional)
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then
+            echo "未配置 Telegram，跳过"
+            exit 0
+          fi
+          if [ ! -s digest.md ]; then
+            echo "今天没有新羊毛，跳过"
+            exit 0
+          fi
+          curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TG_CHAT}" \
+            --data-urlencode "text@digest.md" > /dev/null
+          echo "已推送 Telegram"
