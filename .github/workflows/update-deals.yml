@@ -19,8 +19,8 @@ concurrency:
 
 jobs:
   fetch:
-    # 机器人的数据提交不再触发自己，避免死循环
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, 'chore: update ai deals data')
+    # 注意：整条表达式必须用引号包住，否则里面的冒号会让 YAML 解析失败
+    if: "github.event_name != 'push' || !contains(github.event.head_commit.message, 'update ai deals data')"
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
