@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T20:08:37.426Z",
+  "generated_at": "2026-12-29T08:40:01.802Z",
   "items": [
     {
       "title": "OpenRouter 免费模型：当前 18 个可用",
       "link": "https://openrouter.ai/models?max_price=0",
       "summary": "当前共 18 个免费模型，例如 Prime Intellect: INTELLECT-4 (free)、Google: Lyria 4、Particle AI: Particle-1 (free)、Z.ai: GLM Latest (free)、Z.ai: GLM 5.3 (free)、Google: Lyria 3 Pro Preview。",
-      "publishedAt": "2026-12-28T20:08:37.425Z",
+      "publishedAt": "2026-12-29T08:40:01.802Z",
       "sourceId": "openrouter-free",
       "sourceName": "OpenRouter 免费模型",
       "group": "免费 API",
@@ -14,6 +14,18 @@
         "免费额度"
       ],
       "firstSeen": "2026-12-28T20:04:20.889Z"
+    },
+    {
+      "title": "硅基流动 定价页 页面有更新",
+      "link": "https://siliconflow.cn/pricing",
+      "summary": "2026 年 12 月 9 日 20 点前创建的旧版 API Key 将于 2027 年 1 月 1 日 0 点失效，请在此前创建新 Key 并轮换。 详见平台公告 / 产品 模型 价格 文档 客户案例 生态合作 关于",
+      "publishedAt": "2026-12-29T08:39:36.599Z",
+      "sourceId": "siliconflow-pricing",
+      "sourceName": "硅基流动 定价页",
+      "group": "国内平台",
+      "kind": "watch",
+      "tags": [],
+      "firstSeen": "2026-12-29T08:40:01.802Z"
     },
     {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
