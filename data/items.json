@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T16:38:10.237Z",
+  "generated_at": "2026-12-31T01:11:59.145Z",
   "items": [
     {
       "title": "OpenRouter 免费模型：当前 18 个可用",
       "link": "https://openrouter.ai/models?max_price=0",
       "summary": "当前共 18 个免费模型，例如 Prime Intellect: INTELLECT-4 (free)、Google: Lyria 4、Particle AI: Particle-1 (free)、Z.ai: GLM Latest (free)、Z.ai: GLM 5.3 (free)、Google: Lyria 3 Pro Preview。",
-      "publishedAt": "2026-12-30T16:38:10.236Z",
+      "publishedAt": "2026-12-31T01:11:59.145Z",
       "sourceId": "openrouter-free",
       "sourceName": "OpenRouter 免费模型",
       "group": "免费 API",
@@ -14,6 +14,20 @@
         "免费额度"
       ],
       "firstSeen": "2026-12-28T20:04:20.889Z"
+    },
+    {
+      "title": "阿里云百炼 模型与免费额度 页面有更新",
+      "link": "https://help.aliyun.com/zh/model-studio/models",
+      "summary": "qwen-audio-4-asr-streaming 实时语音识别 / qwen-audio-4-asr 非实时语音识别 / qwen-audio-4-tts 实时、非实时 / qwen-audio-4-live 全双工语音对话，支持双向打断和任务委派",
+      "publishedAt": "2026-12-31T01:11:33.816Z",
+      "sourceId": "aliyun-bailian-models",
+      "sourceName": "阿里云百炼 模型与免费额度",
+      "group": "国内平台",
+      "kind": "watch",
+      "tags": [
+        "免费额度"
+      ],
+      "firstSeen": "2026-12-30T08:15:06.361Z"
     },
     {
       "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
@@ -41,20 +55,6 @@
       "kind": "watch",
       "tags": [
         "Agent 工具"
-      ],
-      "firstSeen": "2026-12-30T08:15:06.361Z"
-    },
-    {
-      "title": "阿里云百炼 模型与免费额度 页面有更新",
-      "link": "https://help.aliyun.com/zh/model-studio/models",
-      "summary": "qwen-image-3.5 图像生成、持续编辑与透明背景输出",
-      "publishedAt": "2026-12-30T08:14:54.442Z",
-      "sourceId": "aliyun-bailian-models",
-      "sourceName": "阿里云百炼 模型与免费额度",
-      "group": "国内平台",
-      "kind": "watch",
-      "tags": [
-        "免费额度"
       ],
       "firstSeen": "2026-12-30T08:15:06.361Z"
     },
