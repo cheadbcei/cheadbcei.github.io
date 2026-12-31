@@ -156,7 +156,7 @@
       "京ICP备2024051511号-1 增值电信业务经营许可证:京B2-20242084",
       "Beijing-GuiJiLiuDongAIYunFuWu-20251201S0112"
     ],
-    "checkedAt": "2026-12-31T01:11:32.081Z"
+    "checkedAt": "2026-12-31T08:16:42.444Z"
   },
   "aliyun-bailian-models": {
     "hash": "859d50e533f2a08a",
@@ -250,7 +250,7 @@
       "© 2009-现在 Aliyun.com 版权所有 增值电信业务经营许可证： 浙B2-20080101 域名注册服务机构许可： 浙D3-20210002",
       "浙公网安备 33010602009975号"
     ],
-    "checkedAt": "2026-12-31T01:11:33.816Z"
+    "checkedAt": "2026-12-31T08:16:44.356Z"
   },
   "deepseek-pricing": {
     "hash": "9433c280ed7e5655",
@@ -337,7 +337,7 @@
       "Community",
       "Copyright © 2026 DeepSeek, Inc."
     ],
-    "checkedAt": "2026-12-31T01:11:34.906Z"
+    "checkedAt": "2026-12-31T08:16:45.428Z"
   },
   "volcengine-ark-docs": {
     "hash": "173481f8c34a059b",
@@ -417,7 +417,7 @@
       "豆包助手 联网搜索 Web Search 图像处理 Image Process 函数调用 Function Calling 云部署 MCP / Remote MCP 私域知识库搜索 Knowledge Search",
       "Prompt 最佳实践 续写模式 Prefill Response 使用IAM进行访问控制"
     ],
-    "checkedAt": "2026-12-31T01:11:53.852Z"
+    "checkedAt": "2026-12-31T08:16:50.350Z"
   },
   "moonshot-pricing": {
     "hash": "ff9cab2f3aabe9eb",
@@ -458,7 +458,7 @@
       "github website",
       "计费基本概念 计费单元"
     ],
-    "checkedAt": "2026-12-31T01:11:56.294Z"
+    "checkedAt": "2026-12-31T08:16:54.342Z"
   },
   "tencent-hunyuan": {
     "hash": "4a3a0663c6022777",
@@ -491,7 +491,7 @@
       "文档建议，你提了吗",
       "快来使用腾讯云产品文档，提出有效建议，奖！"
     ],
-    "checkedAt": "2026-12-31T01:11:58.539Z"
+    "checkedAt": "2026-12-31T08:16:55.654Z"
   },
   "anthropic-release-notes": {
     "hash": "1798d667f214f4fc",
@@ -1097,7 +1097,7 @@
       "February 10, 2025",
       "January 31, 2025"
     ],
-    "checkedAt": "2026-12-31T01:11:59.079Z"
+    "checkedAt": "2026-12-31T08:16:56.182Z"
   },
   "openrouter-free": {
     "ids": [
@@ -1120,6 +1120,6 @@
       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "openrouter/free"
     ],
-    "checkedAt": "2026-12-31T01:11:59.145Z"
+    "checkedAt": "2026-12-31T08:16:56.290Z"
   }
 }
