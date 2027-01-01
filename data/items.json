@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T08:16:56.290Z",
+  "generated_at": "2027-01-01T01:12:13.441Z",
   "items": [
     {
       "title": "OpenRouter 免费模型：当前 18 个可用",
       "link": "https://openrouter.ai/models?max_price=0",
       "summary": "当前共 18 个免费模型，例如 Prime Intellect: INTELLECT-4 (free)、Google: Lyria 4、Particle AI: Particle-1 (free)、Z.ai: GLM Latest (free)、Z.ai: GLM 5.3 (free)、Google: Lyria 3 Pro Preview。",
-      "publishedAt": "2026-12-31T08:16:56.290Z",
+      "publishedAt": "2027-01-01T01:12:13.441Z",
       "sourceId": "openrouter-free",
       "sourceName": "OpenRouter 免费模型",
       "group": "免费 API",
@@ -14,6 +14,30 @@
         "免费额度"
       ],
       "firstSeen": "2026-12-28T20:04:20.889Z"
+    },
+    {
+      "title": "腾讯混元 文档 页面有更新",
+      "link": "https://cloud.tencent.com/document/product/1729",
+      "summary": "Copyright © 2013 -2027 Tencent Cloud. All Rights Reserved. 腾讯云 版权所有",
+      "publishedAt": "2027-01-01T01:12:12.863Z",
+      "sourceId": "tencent-hunyuan",
+      "sourceName": "腾讯混元 文档",
+      "group": "国内平台",
+      "kind": "watch",
+      "tags": [],
+      "firstSeen": "2027-01-01T01:12:13.441Z"
+    },
+    {
+      "title": "硅基流动 定价页 页面有更新",
+      "link": "https://siliconflow.cn/pricing",
+      "summary": "页面内容有调整，但未识别出新增文字片段，请打开原页面确认。",
+      "publishedAt": "2027-01-01T01:12:01.509Z",
+      "sourceId": "siliconflow-pricing",
+      "sourceName": "硅基流动 定价页",
+      "group": "国内平台",
+      "kind": "watch",
+      "tags": [],
+      "firstSeen": "2026-12-29T08:40:01.802Z"
     },
     {
       "title": "阿里云百炼 模型与免费额度 页面有更新",
@@ -59,6 +83,20 @@
       "firstSeen": "2026-12-30T08:15:06.361Z"
     },
     {
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "link": "https://huggingface.co/blog/agentic-resource-discovery",
+      "summary": "",
+      "publishedAt": "2026-12-30T00:00:00.000Z",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face Blog",
+      "group": "开源模型",
+      "kind": "feed",
+      "tags": [
+        "Agent 工具"
+      ],
+      "firstSeen": "2027-01-01T01:12:13.441Z"
+    },
+    {
       "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
       "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
       "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provo",
@@ -85,18 +123,6 @@
         "新模型"
       ],
       "firstSeen": "2026-12-30T08:15:06.361Z"
-    },
-    {
-      "title": "硅基流动 定价页 页面有更新",
-      "link": "https://siliconflow.cn/pricing",
-      "summary": "2026 年 12 月 9 日 20 点前创建的旧版 API Key 将于 2027 年 1 月 1 日 0 点失效，请在此前创建新 Key 并轮换。 详见平台公告 / 产品 模型 价格 文档 客户案例 生态合作 关于",
-      "publishedAt": "2026-12-29T08:39:36.599Z",
-      "sourceId": "siliconflow-pricing",
-      "sourceName": "硅基流动 定价页",
-      "group": "国内平台",
-      "kind": "watch",
-      "tags": [],
-      "firstSeen": "2026-12-29T08:40:01.802Z"
     },
     {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
