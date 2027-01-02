@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-02T01:00:34.538Z",
+  "generated_at": "2027-01-02T08:04:42.190Z",
   "items": [
     {
       "title": "OpenRouter 免费模型：当前 18 个可用",
       "link": "https://openrouter.ai/models?max_price=0",
       "summary": "当前共 18 个免费模型，例如 Prime Intellect: INTELLECT-4 (free)、Google: Lyria 4、Particle AI: Particle-1 (free)、Z.ai: GLM Latest (free)、Z.ai: GLM 5.3 (free)、Google: Lyria 3 Pro Preview。",
-      "publishedAt": "2027-01-02T01:00:34.537Z",
+      "publishedAt": "2027-01-02T08:04:42.189Z",
       "sourceId": "openrouter-free",
       "sourceName": "OpenRouter 免费模型",
       "group": "免费 API",
