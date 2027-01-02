@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-01T08:42:54.569Z",
+  "generated_at": "2027-01-02T01:00:34.538Z",
   "items": [
     {
       "title": "OpenRouter 免费模型：当前 18 个可用",
       "link": "https://openrouter.ai/models?max_price=0",
       "summary": "当前共 18 个免费模型，例如 Prime Intellect: INTELLECT-4 (free)、Google: Lyria 4、Particle AI: Particle-1 (free)、Z.ai: GLM Latest (free)、Z.ai: GLM 5.3 (free)、Google: Lyria 3 Pro Preview。",
-      "publishedAt": "2027-01-01T08:42:54.569Z",
+      "publishedAt": "2027-01-02T01:00:34.537Z",
       "sourceId": "openrouter-free",
       "sourceName": "OpenRouter 免费模型",
       "group": "免费 API",
@@ -66,6 +66,20 @@
       "firstSeen": "2026-12-30T08:15:06.361Z"
     },
     {
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "link": "https://huggingface.co/blog/agentic-resource-discovery",
+      "summary": "",
+      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face Blog",
+      "group": "开源模型",
+      "kind": "feed",
+      "tags": [
+        "Agent 工具"
+      ],
+      "firstSeen": "2027-01-01T01:12:13.441Z"
+    },
+    {
       "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
       "link": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
       "summary": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared firs",
@@ -93,20 +107,6 @@
         "Agent 工具"
       ],
       "firstSeen": "2026-12-30T08:15:06.361Z"
-    },
-    {
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "link": "https://huggingface.co/blog/agentic-resource-discovery",
-      "summary": "",
-      "publishedAt": "2026-12-30T00:00:00.000Z",
-      "sourceId": "huggingface",
-      "sourceName": "Hugging Face Blog",
-      "group": "开源模型",
-      "kind": "feed",
-      "tags": [
-        "Agent 工具"
-      ],
-      "firstSeen": "2027-01-01T01:12:13.441Z"
     },
     {
       "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
